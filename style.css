@@ -27,7 +27,7 @@ h2{font-size:clamp(2.7rem,5.4vw,6.5rem);letter-spacing:-.075em}
 .bar,#contact{text-align:center}
 #filters,.actions{justify-content:center;gap:24px;flex-wrap:wrap;margin:28px 0 0}
 #filters button[aria-pressed=true]{box-shadow:0 2px black}
-#projects{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 32px;margin-top:42px}
+#projects,#team-projects{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 32px;margin-top:42px}
 .project{text-align:left;min-width:0;align-self:start}
 .cover{aspect-ratio:1.75;border-radius:16px;display:grid;place-items:center;overflow:hidden;container-type:inline-size}
 .cover>*{transition:scale .4s}
@@ -92,9 +92,18 @@ h1{font-size:36vw;white-space:normal;line-height:.91;margin:13vw 0 14vw -.05em;l
 .facts br{display:none}
 .statement{width:100%;font-size:clamp(1.55rem,5.5vw,2.2rem);text-align:left;text-indent:0;margin:9vw 0;text-wrap:pretty}
 .portrait{height:91vw}
-#projects{grid-template-columns:1fr;gap:32px;margin-top:32px}
+#projects,#team-projects{grid-template-columns:1fr;gap:32px;margin-top:32px}
 #filters{gap:12px 16px;font-size:.9rem}
 dl{display:block}dt{padding-bottom:0}dd{border:0;padding-top:4px}
 article{padding:48px 24px}article h2{font-size:2rem}.actions{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+.c4{background:#ff5935;color:#17130e}
+.c4 strong{font-size:13cqw;font-weight:800;letter-spacing:-.085em;transform:skew(-12deg)}
+.c4 strong::before,.c4 strong::after{content:"";display:block;height:1cqw;background:currentColor;box-shadow:0 2cqw,0 4cqw}
+.c4 strong::before{margin:0 55% 3cqw -28%}
+.c4 strong::after{margin:-1cqw -28% 3cqw 55%}
+.c5{background-color:#07182a;background-image:linear-gradient(#16334c 1px,transparent 1px),linear-gradient(90deg,#16334c 1px,transparent 1px);background-size:5% 8.75%;color:#c4fff5}
+.c5 div{width:100%;text-align:center;font-size:8cqw;letter-spacing:-.06em;font-weight:700}
+.c5 svg{width:100%;display:block;margin-bottom:2cqw}
+@media(max-width:480px){#team-title{font-size:10vw}}

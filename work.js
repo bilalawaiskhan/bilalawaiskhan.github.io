@@ -14,11 +14,16 @@ for(const category of ['All',...new Set(work.map(w=>w[1]))]){
  btn.onclick=()=>{for(let b of filters.children)b.setAttribute('aria-pressed',String(b===btn));for(let card of cards.children)card.hidden=category!=='All'&&card.dataset.type!==category};
  filters.append(btn)
 }
-work.forEach(([name,type,stack,desc,challenge,solution,repo,art],index)=>{
+const collaborations=[
+ ['Matchify','Collaborative project · Air University','React Native · TypeScript · PostgreSQL','Find an indoor court, book a slot and join a team.','Our final-year project at Air University connects players and indoor sports facilities. Players can pay for bookings from a wallet and enter tournaments.','Facility owners manage their courts, prices and time slots. A separate Python service forecasts demand and estimates the risk of missed bookings.','hamzaazeem10/matchifyy','<strong>Matchify</strong>'],
+ ['VitalWatch','Collaborative project · Stream processing','Python · Apache Kafka · MongoDB','Track simulated vital signs across a ward and investigate alerts.','VitalWatch streams readings from simulated patients through Apache Kafka. It tracks changes over time for each patient and shows the reasons for alerts on a live dashboard.','MongoDB stores readings and alerts as time series. The team can replay events to measure detection delays, false alarms and missed events.','muhmmadalikhan94/vitalwatch','<div><svg viewBox="0 0 500 94" fill="none" stroke="#54ffcf" stroke-width="3" stroke-linejoin="round"><path d="M0 54H75Q85 35 95 54H110L118 65 129 6 140 88 151 54H165Q182 26 199 54H280Q290 35 300 54H315L323 65 334 6 345 88 356 54H370Q387 26 404 54H500"/></svg>VitalWatch</div>']
+];
+const teamCards=document.querySelector('#team-projects');
+[...work,...collaborations].forEach(([name,type,stack,desc,challenge,solution,repo,art],index)=>{
  let card=document.createElement('button');card.className='project';card.dataset.type=type;
  card.innerHTML='<div aria-hidden="true" class="cover c'+index+'">'+art+'</div><div class="meta">'+stack+'</div><h3>'+name+'</h3><p>'+desc+'</p>';
- card.onclick=()=>{panel.querySelector('article').innerHTML='<div class="mono">'+type+'</div><h2 id="title">'+name+'</h2><p>'+challenge+'</p><p>'+solution+'</p><div class="meta">'+stack+'</div><a class="primary" href="https://github.com/bilalawaiskhan/'+repo+'">View on GitHub</a>';panel.showModal()};
- cards.append(card)
+ card.onclick=()=>{panel.querySelector('article').innerHTML='<div class="mono">'+type+'</div><h2 id="title">'+name+'</h2><p>'+challenge+'</p><p>'+solution+'</p><div class="meta">'+stack+'</div><a class="primary" href="https://github.com/'+(repo.includes('/')?repo:'bilalawaiskhan/'+repo)+'">View on GitHub</a>';panel.showModal()};
+ if(index<work.length) cards.append(card); else teamCards.append(card)
 });
 filters.firstChild.click();
 document.querySelector('#close').onclick=()=>panel.close();
